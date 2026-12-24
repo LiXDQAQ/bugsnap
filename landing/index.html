@@ -159,6 +159,158 @@
       color: var(--muted);
     }
     footer a { color: #a5b4fc; margin: 0 10px; }
+
+    /* Interactive Product Preview Showcase */
+    .showcase-wrap {
+      margin: 44px auto 0;
+      max-width: 980px;
+      border-radius: 16px;
+      border: 1px solid #2a3350;
+      background: #0d1019;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(99, 102, 241, 0.25);
+      overflow: hidden;
+      text-align: left;
+    }
+    .showcase-bar {
+      background: #141927;
+      border-bottom: 1px solid #222a40;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .win-dots { display: flex; gap: 6px; align-items: center; }
+    .win-dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+    .mock-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mock-pill {
+      font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 6px;
+      background: #1d2336; border: 1px solid #2d3652; color: #cbd5e1;
+    }
+    .mock-pill.active { background: #4f46e5; border-color: #6366f1; color: #fff; }
+    .mock-actions { display: flex; gap: 6px; }
+    .mock-action {
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+      background: #1e2538; border: 1px solid #303a56; color: #e2e8f0; cursor: pointer;
+    }
+    .mock-action.primary {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed); border-color: transparent; color: #fff;
+    }
+    .showcase-body {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      min-height: 360px;
+    }
+    .mock-canvas {
+      background: #080a10;
+      background-image: radial-gradient(#1b2236 1px, transparent 1px);
+      background-size: 16px 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .fake-app {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      position: relative;
+      font-size: 13px;
+    }
+    .fake-app-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .fake-field {
+      background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 7px;
+      padding: 8px 10px; margin-bottom: 10px; display: flex; justify-content: space-between;
+      align-items: center;
+    }
+    .blurred-email {
+      display: inline-block;
+      background: repeating-conic-gradient(#94a3b8 0% 25%, #cbd5e1 0% 50%) 50% / 8px 8px;
+      color: transparent;
+      border-radius: 4px;
+      padding: 0 6px;
+      user-select: none;
+    }
+    .blur-tag {
+      position: absolute; top: 54px; right: 16px;
+      font-size: 10px; font-weight: 700; background: #111827; color: #facc15;
+      padding: 2px 6px; border-radius: 4px;
+    }
+    .fake-pay-btn {
+      width: 100%; padding: 10px; border-radius: 8px; border: none;
+      background: #2563eb; color: #fff; font-weight: 700; font-size: 13px;
+      position: relative;
+      outline: 3px solid #ef4444;
+      outline-offset: 4px;
+    }
+    .callout-label {
+      position: absolute;
+      bottom: -36px;
+      right: 12px;
+      background: rgba(11, 13, 20, 0.92);
+      color: #ef4444;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      white-space: nowrap;
+    }
+    .arrow-svg {
+      position: absolute;
+      bottom: -14px;
+      right: 165px;
+      width: 56px;
+      height: 44px;
+      pointer-events: none;
+    }
+    .mock-sidebar {
+      background: #121622;
+      border-left: 1px solid #222a40;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .sb-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #9ca3af; font-weight: 700; }
+    .sb-env {
+      background: #0c0f18; border: 1px solid #20273b; border-radius: 8px; padding: 10px;
+      display: flex; flex-direction: column; gap: 4px; color: #d1d5db; font-size: 11.5px;
+    }
+    .sb-env div { display: flex; justify-content: space-between; gap: 8px; }
+    .sb-env span:first-child { color: #6b7280; }
+    .sb-tabs { display: flex; gap: 6px; }
+    .sb-tab {
+      flex: 1; background: #191f30; border: 1px solid #29324b; color: #9ca3af;
+      padding: 6px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .sb-tab.active { background: #262f48; border-color: #6366f1; color: #fff; }
+    .sb-log {
+      background: #0c0f18; border-left: 3px solid #ef4444; border-radius: 6px;
+      padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: #fca5a5; line-height: 1.45;
+    }
+    .sb-log.warn { border-left-color: #f59e0b; color: #fcd34d; }
+    .sb-log small { display: block; color: #6b7280; font-size: 10px; margin-bottom: 2px; }
+    .hidden-tab { display: none !important; }
+    @media (max-width: 780px) {
+      .showcase-body { grid-template-columns: 1fr; }
+      .mock-sidebar { border-left: none; border-top: 1px solid #222a40; }
+    }
   </style>
 </head>
 <body>
@@ -189,6 +341,83 @@
         <a href="#pricing" class="btn btn-secondary">Get Pro — $9 Early Bird</a>
       </div>
       <div class="trust">No account required · No servers seeing your staging data · Manifest V3</div>
+
+      <div class="showcase-wrap" aria-label="Interactive BugSnap Editor preview">
+        <div class="showcase-bar">
+          <div class="win-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+            <span style="margin-left:8px; font-size:12px; font-weight:700; color:#e5e7eb;">BugSnap Editor</span>
+          </div>
+          <div class="mock-tools">
+            <span class="mock-pill active">↗ Arrow</span>
+            <span class="mock-pill">▭ Box</span>
+            <span class="mock-pill">✎ Pen</span>
+            <span class="mock-pill">T Text</span>
+            <span class="mock-pill">▦ Blur</span>
+          </div>
+          <div class="mock-actions">
+            <button id="demoCopyMd" class="mock-action">Copy Markdown</button>
+            <a href="#pricing" class="mock-action primary">Export HTML</a>
+          </div>
+        </div>
+        <div class="showcase-body">
+          <div class="mock-canvas">
+            <div class="fake-app">
+              <div class="fake-app-head">
+                <span>Acme Staging — Checkout</span>
+                <span style="font-size:11px; color:#6b7280;">staging.acme.app/pay</span>
+              </div>
+              <div class="fake-field">
+                <span style="color:#6b7280;">Customer Email</span>
+                <span class="blurred-email">alice@enterprise.io</span>
+              </div>
+              <span class="blur-tag">▦ Redacted</span>
+              <div class="fake-field">
+                <span style="color:#6b7280;">Total Due</span>
+                <strong>$149.00 USD</strong>
+              </div>
+              <button class="fake-pay-btn" type="button">Complete Payment</button>
+              <svg class="arrow-svg" viewBox="0 0 60 44" fill="none">
+                <path d="M52 38 L14 10" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M12 8 L25 9 L17 20 Z" fill="#ef4444"/>
+              </svg>
+              <div class="callout-label">Returns HTTP 500 on click</div>
+            </div>
+          </div>
+
+          <div class="mock-sidebar">
+            <div class="sb-title">Environment (Auto-Captured)</div>
+            <div class="sb-env">
+              <div><span>Viewport</span><span>1440 × 900 (DPR 2)</span></div>
+              <div><span>Platform</span><span>macOS · Chrome 132</span></div>
+              <div><span>URL</span><span>staging.acme.app/pay</span></div>
+            </div>
+
+            <div class="sb-tabs">
+              <button class="sb-tab active" data-demo-tab="console">Console (2)</button>
+              <button class="sb-tab" data-demo-tab="network">Network (1)</button>
+            </div>
+
+            <div id="demoConsolePanel" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="sb-log">
+                <small>ERROR · 14:22:09</small>
+                TypeError: Cannot read properties of undefined (reading 'clientSecret') at Checkout.tsx:84
+              </div>
+              <div class="sb-log warn">
+                <small>WARN · 14:22:08</small>
+                Retry attempt #2 failed for /api/v2/checkout
+              </div>
+            </div>
+
+            <div id="demoNetworkPanel" class="hidden-tab" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="sb-log">
+                <small>POST · HTTP 500 · 412ms</small>
+                https://staging.acme.app/api/v2/checkout
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -359,5 +588,25 @@
       <a href="mailto:support@bugsnap.dev">Support</a>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('[data-demo-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-demo-tab]').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var isConsole = btn.getAttribute('data-demo-tab') === 'console';
+        document.getElementById('demoConsolePanel').classList.toggle('hidden-tab', !isConsole);
+        document.getElementById('demoNetworkPanel').classList.toggle('hidden-tab', isConsole);
+      });
+    });
+    var copyBtn = document.getElementById('demoCopyMd');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var sample = "## 🐛 Checkout button returns HTTP 500\\n\\n| Property | Value |\\n| --- | --- |\\n| URL | https://staging.acme.app/pay |\\n| Viewport | 1440 x 900 |\\n\\n### Console Errors\\n- TypeError: Cannot read properties of undefined (reading 'clientSecret')\\n\\n### Failed Network\\n- POST /api/v2/checkout -> 500 (412ms)";
+        if (navigator.clipboard) navigator.clipboard.writeText(sample);
+        copyBtn.textContent = '✓ Copied Sample MD';
+        setTimeout(function () { copyBtn.textContent = 'Copy Markdown'; }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
