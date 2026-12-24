@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BugSnap Editor</title>
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <img src="../icons/icon32.png" alt="BugSnap" class="brand-icon" />
+      <span class="brand-name">BugSnap</span>
+      <span id="planPill" class="plan-pill free">FREE</span>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Annotation tools">
+      <button class="tool-btn active" data-tool="arrow" title="Arrow (A)">↗ Arrow</button>
+      <button class="tool-btn" data-tool="rect" title="Rectangle (R)">▭ Box</button>
+      <button class="tool-btn" data-tool="pen" title="Freehand Pen (P)">✎ Pen</button>
+      <button class="tool-btn" data-tool="text" title="Text (T)">T Text</button>
+      <button class="tool-btn" data-tool="blur" title="Redact / Blur (B)">▦ Blur</button>
+
+      <div class="tb-sep"></div>
+
+      <div class="colors" id="colorPicker">
+        <button class="color-swatch active" data-color="#ef4444" style="background:#ef4444" title="Red"></button>
+        <button class="color-swatch" data-color="#f59e0b" style="background:#f59e0b" title="Amber"></button>
+        <button class="color-swatch" data-color="#10b981" style="background:#10b981" title="Green"></button>
+        <button class="color-swatch" data-color="#3b82f6" style="background:#3b82f6" title="Blue"></button>
+        <button class="color-swatch" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <button id="undoBtn" class="tool-btn" title="Undo (Ctrl/Cmd+Z)">↶ Undo</button>
+      <button id="clearBtn" class="tool-btn" title="Clear annotations">✕ Clear</button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="copyImgBtn" class="action-btn">Copy PNG</button>
+      <button id="downloadPngBtn" class="action-btn">Download PNG</button>
+      <button id="copyMdBtn" class="action-btn pro-btn">Copy Markdown <span class="pro-tag">PRO</span></button>
+      <button id="exportHtmlBtn" class="action-btn primary-btn">Export HTML <span class="pro-tag">PRO</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="canvas-stage">
+      <div id="emptyState" class="empty-state hidden">
+        <h2>No Bug Snapshot Yet</h2>
+        <p>Click the BugSnap icon on any webpage to capture a screenshot and diagnostics.</p>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="editorCanvas"></canvas>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h3>Bug Details</h3>
+        <input id="bugTitleInput" type="text" class="input" placeholder="Short bug title (e.g. Checkout button returns 500)" />
+        <textarea id="bugStepsInput" class="textarea" rows="3" placeholder="Steps to reproduce&#10;1. Click Checkout&#10;2. Observe error"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Environment</h3>
+          <span id="envTime" class="muted"></span>
+        </div>
+        <div id="envList" class="env-list"></div>
+      </div>
+
+      <div class="panel logs-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="console">Console (<span id="consoleCount">0</span>)</button>
+          <button class="tab" data-tab="network">Network (<span id="networkCount">0</span>)</button>
+        </div>
+
+        <div id="consoleTab" class="tab-body"></div>
+        <div id="networkTab" class="tab-body hidden"></div>
+
+        <div id="proUpsellBox" class="upsell-box hidden">
+          <strong>Unlock Full Diagnostics &amp; 1-Click Reports</strong>
+          <p>Export GitHub/Linear/Jira Markdown + standalone HTML bug bundles with full console &amp; network logs.</p>
+          <div class="upsell-actions">
+            <a id="sidebarBuyLink" href="#" target="_blank" class="btn-buy">Get Pro — $19 Lifetime</a>
+            <button id="sidebarActivateBtn" class="btn-ghost">Enter License Key</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- License Modal -->
+  <div id="licenseModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🔑 Activate BugSnap Pro</h2>
+        <button id="closeModalBtn" class="icon-close">✕</button>
+      </div>
+      <p class="modal-desc">
+        One-time payment. No monthly subscription. Unlock full console/network diagnostics, GitHub/Linear/Jira Markdown reports, and standalone HTML bug bundles.
+      </p>
+
+      <div id="licenseActiveView" class="hidden">
+        <div class="active-card">
+          <strong>✓ BugSnap Pro is Active</strong>
+          <div id="activeEmail" class="muted"></div>
+          <div id="activeKey" class="key-code"></div>
+        </div>
+        <button id="deactivateBtn" class="btn-danger">Deactivate on This Browser</button>
+      </div>
+
+      <div id="licenseFormView">
+        <label class="field-label" for="licenseKeyInput">License Key</label>
+        <input id="licenseKeyInput" type="text" class="input" placeholder="e.g. XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" />
+        <div id="licenseError" class="modal-error hidden"></div>
+        <div class="modal-actions">
+          <button id="activateSubmitBtn" class="action-btn primary-btn">Activate License</button>
+          <a id="modalBuyLink" href="#" target="_blank" class="action-btn">Buy Lifetime ($19)</a>
+        </div>
+        <p class="demo-hint" id="demoHint"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

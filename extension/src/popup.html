@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BugSnap</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="BugSnap" class="logo" />
+        <div>
+          <h1>BugSnap</h1>
+          <span class="subtitle">Visual QA &amp; Bug Reports</span>
+        </div>
+      </div>
+      <span id="planBadge" class="badge free">FREE</span>
+    </header>
+
+    <main class="actions">
+      <button id="captureBtn" class="btn btn-primary">
+        <span class="btn-icon">📸</span>
+        <div class="btn-text">
+          <strong>Capture Bug Snapshot</strong>
+          <small>Screenshot + annotate + export</small>
+        </div>
+      </button>
+
+      <button id="delayCaptureBtn" class="btn btn-secondary">
+        <span class="btn-icon">⏱️</span>
+        <div class="btn-text">
+          <strong>Capture in 3 Seconds</strong>
+          <small>Great for hover menus &amp; tooltips</small>
+        </div>
+      </button>
+
+      <div class="divider"></div>
+
+      <button id="recorderBtn" class="btn btn-recorder">
+        <span id="recDot" class="rec-dot"></span>
+        <div class="btn-text">
+          <strong id="recTitle">Start Live Error Recorder</strong>
+          <small id="recSub">Capture console errors &amp; failed API calls</small>
+        </div>
+      </button>
+
+      <div id="statusMsg" class="status hidden"></div>
+    </main>
+
+    <footer class="footer">
+      <button id="openLicenseBtn" class="link-btn">🔑 Activate Pro</button>
+      <span class="sep">·</span>
+      <a id="upgradeLink" href="#" target="_blank" class="link-btn accent">Get Pro ($19 Lifetime)</a>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
