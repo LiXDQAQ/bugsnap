@@ -6,7 +6,7 @@ export async function getLicenseState() {
   const data = await chrome.storage.local.get(STORAGE_KEY);
   const lic = data[STORAGE_KEY];
   if (!lic || !lic.isPro) {
-    return { isPro: false, licenseKey: null, customerEmail: null, isDemo: false };
+    return { isPro: false, licenseKey: null, instanceId: null, customerEmail: null, isDemo: false };
   }
   return lic;
 }
@@ -17,13 +17,13 @@ export async function activateLicense(rawKey) {
     return { ok: false, error: 'Please enter a license key.' };
   }
 
-  // Allow local demo key for testing before connecting Lemon Squeezy
   if (CONFIG.ALLOW_DEMO_KEY && key.toUpperCase() === CONFIG.DEMO_KEY) {
     const state = {
       isPro: true,
       isDemo: true,
       licenseKey: key.toUpperCase(),
-      customerEmail: 'demo@bugsnap.dev',
+      instanceId: 'demo-local',
+      customerEmail: 'demo@zoralab.top',
       activatedAt: new Date().toISOString()
     };
     await chrome.storage.local.set({ [STORAGE_KEY]: state });
@@ -31,39 +31,35 @@ export async function activateLicense(rawKey) {
   }
 
   try {
-    const body = new URLSearchParams({
-      license_key: key,
-      instance_name: `BugSnap-Chrome-${navigator.platform || 'Web'}`
-    });
-
-    const response = await fetch(CONFIG.LEMON_ACTIVATE_URL, {
+    const response = await fetch(`${CONFIG.CREEM_CLIENT_API}/activate`, {
       method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: body.toString()
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        key,
+        instance_name: `BugSnap-Chrome-${navigator.platform || 'Web'}`
+      })
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
-    if (!response.ok || !data.activated) {
+    if (!response.ok || (data.status && data.status !== 'active')) {
       return {
         ok: false,
-        error: data.error || 'Invalid or already maxed-out license key.'
+        error: data.message || data.error || 'Invalid or maxed-out license key.'
       };
     }
 
-    if (CONFIG.EXPECTED_STORE_ID && data.meta?.store_id !== CONFIG.EXPECTED_STORE_ID) {
-      return { ok: false, error: 'License key does not belong to this product.' };
+    const returnedProductId = data.product_id || data.product?.id || null;
+    if (CONFIG.EXPECTED_PRODUCT_ID && returnedProductId && returnedProductId !== CONFIG.EXPECTED_PRODUCT_ID) {
+      return { ok: false, error: 'This license key belongs to a different product.' };
     }
 
     const state = {
       isPro: true,
       isDemo: false,
       licenseKey: key,
-      instanceId: data.instance?.id || null,
-      customerEmail: data.meta?.customer_email || null,
+      instanceId: data.instance?.id || data.instance_id || null,
+      customerEmail: 'Lifetime Pro License',
       activatedAt: new Date().toISOString()
     };
 
@@ -78,6 +74,21 @@ export async function activateLicense(rawKey) {
 }
 
 export async function deactivateLicense() {
+  const current = await getLicenseState();
+  if (current.licenseKey && current.instanceId && !current.isDemo) {
+    try {
+      await fetch(`${CONFIG.CREEM_CLIENT_API}/deactivate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          key: current.licenseKey,
+          instance_id: current.instanceId
+        })
+      });
+    } catch {
+      // Best-effort remote deactivation; always clear local state
+    }
+  }
   await chrome.storage.local.remove(STORAGE_KEY);
   return { ok: true };
 }
